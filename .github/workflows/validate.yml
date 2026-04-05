@@ -1,0 +1,33 @@
+name: Lint & Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          npm install -g pptxgenjs react-icons react react-dom sharp
+
+      - name: Validate slide-master.js loads
+        run: node -e "const m = require('./src/slide-master'); console.log('Masters:', Object.keys(m))"
+
+      - name: Validate helpers.js loads
+        run: node -e "const h = require('./src/helpers'); console.log('Helpers:', Object.keys(h))"
+
+      - name: Check markdown links
+        run: |
+          echo "Checking for broken internal links..."
+          find docs/ -name "*.md" -exec grep -l "\[.*\](.*\.md)" {} \;

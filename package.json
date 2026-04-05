@@ -1,0 +1,28 @@
+{
+  "name": "bcg-slide-engine",
+  "version": "1.0.0",
+  "description": "AI-powered presentation system that generates consulting-grade slide decks in the style of BCG",
+  "main": "src/slide-master.js",
+  "scripts": {
+    "test": "node -e \"const m = require('./src/slide-master'); const h = require('./src/helpers'); console.log('All modules loaded successfully');\"",
+    "demo": "node examples/demo-deck.js"
+  },
+  "keywords": [
+    "presentations",
+    "bcg",
+    "consulting",
+    "pptx",
+    "slides",
+    "ai",
+    "pptxgenjs"
+  ],
+  "author": "Farhan",
+  "license": "MIT",
+  "dependencies": {
+    "pptxgenjs": "^3.12.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.12.0",
+    "sharp": "^0.33.0"
+  }
+}
